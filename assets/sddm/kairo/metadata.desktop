@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Kairo
+Description=Kairo Linux login
+Type=sddm-theme
+Version=0.1
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=kairo
+Theme-API=2.0
+QtVersion=6

@@ -1,0 +1,18 @@
+Welcome to Kairo Linux v0.1.0
+
+Define your system.
+
+You are running the Kairo Linux live environment
+Changes made during this session are temporary
+
+Network tools
+  iwctl       Connect to Wi-Fi
+  mmcli       Manage mobile broadband
+  ip a        Display network interfaces
+
+System controls
+  reboot      Restart your system
+  poweroff    Shut down your system
+
+Kairo Project
+Built on Arch Linux.

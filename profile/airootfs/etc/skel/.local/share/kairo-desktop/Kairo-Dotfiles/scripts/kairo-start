@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -eu
+root="$HOME/.local/share/kairo-desktop/Kairo-Dotfiles"
+# Import the selected login palette before starting the desktop.
+shared="/var/lib/kairo-theme/palette.ini"
+settings="${XDG_CONFIG_HOME:-$HOME/.config}/kairo-desktop"
+
+if [[ -r "$shared" ]]; then
+    palette=$(sed -n 's/^savedPalette=//p' "$shared" | head -n 1)
+
+    case "$palette" in
+        Midnight|Sakura|Aurora|Eclipse|Frost|Sunset)
+            mkdir -p "$settings"
+            printf '[General]\ntheme=%s\n' "$palette" > "$settings/theme.ini"
+            ;;
+    esac
+fi
+if ! awww query >/dev/null 2>&1; then
+    awww-daemon &
+    for ((i=0; i<60; i++)); do
+        awww query >/dev/null 2>&1 && break
+        sleep 0.1
+    done
+fi
+if ! busctl --user list --acquired --no-legend | grep -q '^org[.]freedesktop[.]Notifications '; then
+    export KAIRO_NOTIFY_DIR
+    if KAIRO_NOTIFY_DIR=$(mktemp -d "${XDG_RUNTIME_DIR:?}/kairo-notify.XXXXXX") &&
+       python3 "$root/scripts/kairo-notify.py"; then
+        swaync --config "$KAIRO_NOTIFY_DIR/config.json" --style "$KAIRO_NOTIFY_DIR/style.css" &
+        export KAIRO_NOTIFY_PID=$!
+        export KAIRO_NOTIFY_SCRIPT="$root/scripts/kairo-notify.py"
+    else
+        echo "Could not prepare Kairo notifications" >&2
+    fi
+fi
+exec qs -p "$root/quickshell"

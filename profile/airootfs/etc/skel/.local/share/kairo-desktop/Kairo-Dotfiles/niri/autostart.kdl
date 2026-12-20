@@ -1,0 +1,1 @@
+spawn-at-startup "sh" "-c" "exec \"$HOME/.local/share/kairo-desktop/Kairo-Dotfiles/scripts/kairo-start\""

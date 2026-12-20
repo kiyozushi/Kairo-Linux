@@ -1,0 +1,9 @@
+NAME="Kairo Linux"
+PRETTY_NAME="Kairo Linux 0.1.0"
+ID=kairo
+ID_LIKE=arch
+VERSION="0.1.0"
+VERSION_ID="0.1.0"
+BUILD_ID="0.1.0"
+ANSI_COLOR="38;2;180;161;255"
+LOGO=kairo-logo

@@ -1,0 +1,19 @@
+# Build directories
+/work/
+/out/
+
+# Generated images
+*.iso
+*.img
+*.qcow2
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
